@@ -2023,6 +2023,75 @@ MP4TrackId MP4File::AddEncH264VideoTrack(
 }
 
 
+// HEVC/H265 track creation
+
+MP4TrackId MP4File::AddHEVCVideoTrack(
+    uint32_t timeScale,
+    MP4Duration sampleDuration,
+    uint16_t width,
+    uint16_t height,
+    uint8_t general_profile_idc,
+    uint8_t general_level_idc,
+    uint8_t sampleLenFieldSizeMinusOne)
+{
+    MP4TrackId trackId = AddVideoTrackDefault(timeScale,
+                         sampleDuration,
+                         width,
+                         height,
+                         "hvc1");
+
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hvc1.width", width);
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hvc1.height", height);
+
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hvc1.hvcC.general_profile_idc",
+                            general_profile_idc);
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hvc1.hvcC.general_level_idc",
+                            general_level_idc);
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hvc1.hvcC.lengthSizeMinusOne",
+                            sampleLenFieldSizeMinusOne);
+
+    return trackId;
+}
+
+MP4TrackId MP4File::AddHEV1VideoTrack(
+    uint32_t timeScale,
+    MP4Duration sampleDuration,
+    uint16_t width,
+    uint16_t height,
+    uint8_t general_profile_idc,
+    uint8_t general_level_idc,
+    uint8_t sampleLenFieldSizeMinusOne)
+{
+    MP4TrackId trackId = AddVideoTrackDefault(timeScale,
+                         sampleDuration,
+                         width,
+                         height,
+                         "hev1");
+
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hev1.width", width);
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hev1.height", height);
+
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hev1.hvcC.general_profile_idc",
+                            general_profile_idc);
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hev1.hvcC.general_level_idc",
+                            general_level_idc);
+    SetTrackIntegerProperty(trackId,
+                            "mdia.minf.stbl.stsd.hev1.hvcC.lengthSizeMinusOne",
+                            sampleLenFieldSizeMinusOne);
+
+    return trackId;
+}
+
+
 void MP4File::AddH264SequenceParameterSet (MP4TrackId trackId,
         const uint8_t *pSequence,
         uint16_t sequenceLen)

@@ -1273,6 +1273,70 @@ MP4FileHandle MP4ModifyCallbacks(const MP4IOCallbacks* callbacks,
         return MP4_INVALID_TRACK_ID;
     }
 
+    MP4TrackId MP4AddHEVCVideoTrack(MP4FileHandle hFile,
+                                    uint32_t timeScale,
+                                    MP4Duration sampleDuration,
+                                    uint16_t width,
+                                    uint16_t height,
+                                    uint8_t general_profile_idc,
+                                    uint8_t general_level_idc,
+                                    uint8_t sampleLenFieldSizeMinusOne)
+    {
+        if (MP4_IS_VALID_FILE_HANDLE(hFile)) {
+            try {
+                MP4File *pFile = (MP4File *)hFile;
+
+                return pFile->AddHEVCVideoTrack(timeScale,
+                                                sampleDuration,
+                                                width,
+                                                height,
+                                                general_profile_idc,
+                                                general_level_idc,
+                                                sampleLenFieldSizeMinusOne);
+            }
+            catch( Exception* x ) {
+                mp4v2::impl::log.errorf(*x);
+                delete x;
+            }
+            catch( ... ) {
+                mp4v2::impl::log.errorf( "%s: failed", __FUNCTION__ );
+            }
+        }
+        return MP4_INVALID_TRACK_ID;
+    }
+
+    MP4TrackId MP4AddHEV1VideoTrack(MP4FileHandle hFile,
+                                    uint32_t timeScale,
+                                    MP4Duration sampleDuration,
+                                    uint16_t width,
+                                    uint16_t height,
+                                    uint8_t general_profile_idc,
+                                    uint8_t general_level_idc,
+                                    uint8_t sampleLenFieldSizeMinusOne)
+    {
+        if (MP4_IS_VALID_FILE_HANDLE(hFile)) {
+            try {
+                MP4File *pFile = (MP4File *)hFile;
+
+                return pFile->AddHEV1VideoTrack(timeScale,
+                                                sampleDuration,
+                                                width,
+                                                height,
+                                                general_profile_idc,
+                                                general_level_idc,
+                                                sampleLenFieldSizeMinusOne);
+            }
+            catch( Exception* x ) {
+                mp4v2::impl::log.errorf(*x);
+                delete x;
+            }
+            catch( ... ) {
+                mp4v2::impl::log.errorf( "%s: failed", __FUNCTION__ );
+            }
+        }
+        return MP4_INVALID_TRACK_ID;
+    }
+
     MP4TrackId MP4AddEncH264VideoTrack(
         MP4FileHandle hFile,
         uint32_t timeScale,

@@ -296,6 +296,53 @@ void MP4AddH264PictureParameterSet(
     const uint8_t* pPict,
     uint16_t       pictLen );
 
+/** Add an HEVC (H265) video track.
+ *
+ *  This function adds an HEVC video track to the file. The track uses
+ *  the 'hvc1' sample entry type.
+ *
+ *  @param hFile handle of file to add track to.
+ *  @param timeScale the timescale of the track.
+ *  @param sampleDuration the default sample duration.
+ *  @param width the video width in pixels.
+ *  @param height the video height in pixels.
+ *  @param general_profile_idc the HEVC profile indicator.
+ *  @param general_level_idc the HEVC level indicator.
+ *  @param sampleLenFieldSizeMinusOne the size of the NAL unit length
+ *      field minus one. Valid values are 0, 1, and 3, corresponding
+ *      to NAL unit lengths of 1, 2, and 4 bytes.
+ *
+ *  @return the track ID of the new track, or MP4_INVALID_TRACK_ID on failure.
+ */
+MP4V2_EXPORT
+MP4TrackId MP4AddHEVCVideoTrack(
+    MP4FileHandle hFile,
+    uint32_t      timeScale,
+    MP4Duration   sampleDuration,
+    uint16_t      width,
+    uint16_t      height,
+    uint8_t       general_profile_idc,
+    uint8_t       general_level_idc,
+    uint8_t       sampleLenFieldSizeMinusOne );
+
+/** Add an HEVC (H265) video track with hev1 sample entry.
+ *
+ *  Similar to MP4AddHEVCVideoTrack but uses 'hev1' sample entry type.
+ *  Use hev1 when parameter sets may appear in-band (within samples).
+ *
+ *  @see MP4AddHEVCVideoTrack for parameter documentation.
+ */
+MP4V2_EXPORT
+MP4TrackId MP4AddHEV1VideoTrack(
+    MP4FileHandle hFile,
+    uint32_t      timeScale,
+    MP4Duration   sampleDuration,
+    uint16_t      width,
+    uint16_t      height,
+    uint8_t       general_profile_idc,
+    uint8_t       general_level_idc,
+    uint8_t       sampleLenFieldSizeMinusOne );
+
 MP4V2_EXPORT
 void MP4SetH263Vendor(
     MP4FileHandle hFile,
