@@ -568,9 +568,10 @@ void MP4File::FinishWrite(uint32_t options)
 
     // remove empty moov.udta.name
     if( MP4Atom* name = FindAtom( "moov.udta.name" ) ) {
-        unsigned char *val = NULL;
+        uint8_t *val = NULL;
         uint32_t valSize = 0;
-        GetBytesProperty("moov.udta.name.value", (uint8_t**)&val, &valSize);
+        GetBytesProperty("moov.udta.name.value", &val, &valSize);
+        MP4Free(val);
         if( valSize == 0 ) {
             name->GetParentAtom()->DeleteChildAtom( name );
             delete name;
@@ -3313,7 +3314,7 @@ bool MP4File::SetTrackLanguage( MP4TrackId trackId, const char* code )
     
 bool MP4File::GetTrackName( MP4TrackId trackId, char** name )
 {
-    unsigned char *val = NULL;
+    uint8_t *val = NULL;
     uint32_t valSize = 0;
     MP4Atom *pMetaAtom;
 
@@ -3321,7 +3322,7 @@ bool MP4File::GetTrackName( MP4TrackId trackId, char** name )
 
     if (pMetaAtom)
     {
-        GetBytesProperty(MakeTrackName(trackId,"udta.name.value"), (uint8_t**)&val, &valSize);
+        GetBytesProperty(MakeTrackName(trackId,"udta.name.value"), &val, &valSize);
     }
     if (valSize > 0)
     {
