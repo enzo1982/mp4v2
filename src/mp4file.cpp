@@ -197,6 +197,7 @@ bool MP4File::Modify( const char*           fileName,
             // get rid of any trailing free or skips
             if (strequal(type, "free") || strequal(type, "skip")) {
                 m_pRootAtom->DeleteChildAtom(pAtom);
+                delete pAtom;
                 continue;
             }
 
@@ -2539,6 +2540,7 @@ MP4ChapterType MP4File::DeleteChapters(MP4ChapterType chapterType, MP4TrackId ch
         {
             MP4Atom * pParent = pChpl->GetParentAtom();
             pParent->DeleteChildAtom(pChpl);
+            delete pChpl;
             deletedType = MP4ChapterTypeNero;
         }
     }
@@ -2564,9 +2566,11 @@ MP4ChapterType MP4File::DeleteChapters(MP4ChapterType chapterType, MP4TrackId ch
                 if( pTref )
                 {
                     pTref->DeleteChildAtom( pChap );
+                    delete pChap;
 
                     MP4Atom* pParent = pTref->GetParentAtom();
                     pParent->DeleteChildAtom( pTref );
+                    delete pTref;
                 }
             }
 
