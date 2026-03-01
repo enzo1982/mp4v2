@@ -751,6 +751,7 @@ MP4Atom* MP4File::AddChildAtom(
     MP4Atom* pParentAtom,
     const char* childName)
 {
+    ASSERT(pParentAtom);
     return InsertChildAtom(pParentAtom, childName,
                            pParentAtom->GetNumberOfChildAtoms());
 }
