@@ -496,7 +496,8 @@ void MP4File::GenerateTracks()
 
             MP4Track* pTrack = NULL;
             try {
-                if (strequal(pTypeProperty->GetValue(), MP4_HINT_TRACK_TYPE)) {
+                const char* handlerType = pTypeProperty->GetValue();
+                if (handlerType && strequal(handlerType, MP4_HINT_TRACK_TYPE)) {
                     pTrack = new MP4RtpHintTrack(*this, *pTrakAtom);
                 } else {
                     pTrack = new MP4Track(*this, *pTrakAtom);
