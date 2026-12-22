@@ -390,7 +390,7 @@ void MP4Track::ReadSampleFragment(
         m_cachedReadSampleId = sampleId;
     }
 
-    if (sampleOffset + sampleLength > m_cachedReadSampleSize) {
+    if ((uint64_t)sampleOffset + sampleLength > m_cachedReadSampleSize) {
         throw new EXCEPTION("offset and/or length are too large");
     }
 
@@ -419,13 +419,13 @@ void MP4Track::WriteSample(
         if (m_trakAtom.FindAtom("trak.mdia.minf.stbl.stsd.samr") ||
                 m_trakAtom.FindAtom("trak.mdia.minf.stbl.stsd.sawb")) {
             m_isAmr = AMR_TRUE;
-            m_curMode = (pBytes[0] >> 3) & 0x000F;
+            m_curMode = numBytes > 0 ? (pBytes[0] >> 3) & 0x000F : 0;
         } else {
             m_isAmr = AMR_FALSE;
         }
     }
 
-    if (m_isAmr == AMR_TRUE) {
+    if (m_isAmr == AMR_TRUE && numBytes > 0) {
         curMode = (pBytes[0] >> 3) &0x000F; // The mode is in the first byte
     }
 
@@ -443,15 +443,18 @@ void MP4Track::WriteSample(
     }
 
     // append sample bytes to chunk buffer
-    if( m_sizeOfDataInChunkBuffer + numBytes > m_chunkBufferSize ) {
-        m_pChunkBuffer = (uint8_t*)MP4Realloc(m_pChunkBuffer, m_chunkBufferSize + numBytes);
-        if (m_pChunkBuffer == NULL) 
-            return;	
-        
-        m_chunkBufferSize += numBytes;
+    if (numBytes > m_chunkBufferSize - m_sizeOfDataInChunkBuffer) {
+        if (numBytes > 0xFFFFFFFF - m_sizeOfDataInChunkBuffer)
+            throw new EXCEPTION("chunk size exceeds 4GB");
+
+        uint32_t newSize = m_sizeOfDataInChunkBuffer + numBytes;
+
+        m_pChunkBuffer = (uint8_t*)MP4Realloc(m_pChunkBuffer, newSize);
+        m_chunkBufferSize = newSize;
     }
 
-    memcpy(&m_pChunkBuffer[m_sizeOfDataInChunkBuffer], pBytes, numBytes);
+    if (numBytes > 0)
+        memcpy(&m_pChunkBuffer[m_sizeOfDataInChunkBuffer], pBytes, numBytes);
     m_sizeOfDataInChunkBuffer += numBytes;
     m_chunkSamples++;
     m_chunkDuration += duration;

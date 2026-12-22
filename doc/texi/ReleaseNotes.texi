@@ -14,6 +14,49 @@
 
 @chapter What's New?
 
+@unnumberedsec MP4v2 v2.1.4
+
+Version 2.1.4 fixes the following CVEs:
+
+  @itemize @minus
+  @item
+    https://nvd.nist.gov/vuln/detail/CVE-2024-58397
+  @item
+    https://nvd.nist.gov/vuln/detail/CVE-2023-33720
+  @item
+    https://nvd.nist.gov/vuln/detail/CVE-2023-33719
+  @item
+    https://nvd.nist.gov/vuln/detail/CVE-2023-33718
+  @item
+    https://nvd.nist.gov/vuln/detail/CVE-2023-33717
+  @item
+    https://nvd.nist.gov/vuln/detail/CVE-2023-33716
+  @end itemize
+
+The 2.1.4 update also fixes the following issues:
+
+  @itemize @minus
+  @item
+    Heap buffer overflows in MP4Info and when writing or copying very large samples
+  @item
+    A stack buffer overflow in mp4chaps when importing chapters with overlong titles
+  @item
+    A stack overflow when reading deeply nested atoms
+  @item
+    Out-of-bounds reads when fetching malformed metadata tags or reading RTP packets from malformed hint tracks
+  @item
+    Excessive memory allocations caused by invalid atom sizes
+  @item
+    Several possible null pointer dereferences and memory leaks
+  @item
+    MP4EncAndCopySample and MP4EncAndCopyTrack writing unencrypted samples for tracks with sample dependency information;
+    files created from such tracks with earlier versions should be encrypted again
+  @item
+    A CMake target name conflict with the system's util library when including MP4v2 in other projects
+  @item
+    A configuration error with CMake 4 and later
+  @end itemize
+
 @unnumberedsec MP4v2 v2.1.3
 
 Version 2.1.3 fixes several stability issues, including the following CVEs:

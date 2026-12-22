@@ -74,6 +74,11 @@ void MP4File::MakeIsmaCompliant(bool addIsmaComplianceSdp)
     uint8_t videoProfile = 0xff;
     if (audioTrackId != MP4_INVALID_TRACK_ID) {
         audio_media_data_name = MP4GetTrackMediaDataName(this, audioTrackId);
+        if (audio_media_data_name == NULL) {
+            log.errorf("%s: \"%s\": can't make ISMA compliant when audio track format is unknown",
+                       __FUNCTION__, GetFilename().c_str());
+            return;
+        }
         if (!(ATOMID(audio_media_data_name) == ATOMID("mp4a") ||
                 ATOMID(audio_media_data_name) == ATOMID("enca"))) {
             log.errorf("%s: \"%s\": can't make ISMA compliant when file contains an %s track", 
@@ -85,6 +90,11 @@ void MP4File::MakeIsmaCompliant(bool addIsmaComplianceSdp)
     // Note - might have to check for avc1 here...
     if (videoTrackId != MP4_INVALID_TRACK_ID) {
         video_media_data_name = MP4GetTrackMediaDataName(this, videoTrackId);
+        if (video_media_data_name == NULL) {
+            log.errorf("%s: \"%s\": can't make ISMA compliant when video track format is unknown",
+                       __FUNCTION__, GetFilename().c_str());
+            return;
+        }
         if (!(ATOMID(video_media_data_name) == ATOMID("mp4v") ||
                 ATOMID(video_media_data_name) == ATOMID("encv"))) {
             log.errorf("%s: \"%s\": can't make ISMA compliant when file contains an %s track", __FUNCTION__, 

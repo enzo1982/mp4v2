@@ -109,8 +109,15 @@ void MP4Atom::Generate()
     }
 }
 
+// maximum nesting depth accepted when reading atoms; far beyond what valid files use
+static const uint8_t MAX_ATOM_DEPTH = 64;
+
 MP4Atom* MP4Atom::ReadAtom(MP4File& file, MP4Atom* pParentAtom)
 {
+    // Prevent stack overflow due to excessively nested atoms
+    if (pParentAtom->GetDepth() >= MAX_ATOM_DEPTH)
+        throw new EXCEPTION("atoms are nested too deeply");
+
     uint8_t hdrSize = 8;
     uint8_t extendedType[16];
 
@@ -154,6 +161,13 @@ MP4Atom* MP4Atom::ReadAtom(MP4File& file, MP4Atom* pParentAtom)
 
     log.verbose1f("\"%s\": type = \"%s\" data-size = %" PRIu64 " (0x%" PRIx64 ") hdr %u",
                   file.GetFilename().c_str(), type, dataSize, dataSize, hdrSize);
+
+    // Prevent integer underflow due to atom header extending outside parent atom
+    if (pos + hdrSize > pParentAtom->GetEnd()) {
+        ostringstream oss;
+        oss << "Invalid atom header in '" << type << "' atom, extends outside parent atom '" << pParentAtom->GetType() << "'";
+        throw new EXCEPTION(oss.str().c_str());
+    }
 
     // |dataSize + hdrSize| is what |dataSize| was when it was read.
     // Rather than adding |pos| to it (which can overflow), compare it against how much is left in the file,
@@ -386,12 +400,13 @@ void MP4Atom::ReadProperties(uint32_t startIndex, uint32_t count)
         m_pProperties[i]->Read(m_File);
 
         if (m_File.GetPosition() > m_end) {
+            const char* propName = m_pProperties[i]->GetName();
             log.verbose1f("ReadProperties: insufficient data for property: %s pos 0x%" PRIx64 " atom end 0x%" PRIx64,
-                          m_pProperties[i]->GetName(),
+                          propName ? propName : "[unknown]",
                           m_File.GetPosition(), m_end);
 
             ostringstream oss;
-            oss << "atom '" << GetType() << "' is too small; overrun at property: " << m_pProperties[i]->GetName();
+            oss << "atom '" << GetType() << "' is too small; overrun at property: " << (propName ? propName : "[unknown]");
             throw new EXCEPTION(oss.str().c_str());
         }
 
@@ -609,34 +624,38 @@ void MP4Atom::ExpectChildAtom(const char* name, bool mandatory, bool onlyOne)
 
 uint8_t MP4Atom::GetVersion()
 {
-    if (!strequal("version", m_pProperties[0]->GetName())) {
+    const char* propName = m_pProperties[0]->GetName();
+    if (!propName || !strequal("version", propName))
         return 0;
-    }
-    return ((MP4Integer8Property*)m_pProperties[0])->GetValue();
+
+    return ((MP4Integer8Property*) m_pProperties[0])->GetValue();
 }
 
 void MP4Atom::SetVersion(uint8_t version)
 {
-    if (!strequal("version", m_pProperties[0]->GetName())) {
+    const char* propName = m_pProperties[0]->GetName();
+    if (!propName || !strequal("version", propName))
         return;
-    }
-    ((MP4Integer8Property*)m_pProperties[0])->SetValue(version);
+
+    ((MP4Integer8Property*) m_pProperties[0])->SetValue(version);
 }
 
 uint32_t MP4Atom::GetFlags()
 {
-    if (!strequal("flags", m_pProperties[1]->GetName())) {
+    const char* propName = m_pProperties[1]->GetName();
+    if (!propName || !strequal("flags", propName))
         return 0;
-    }
-    return ((MP4Integer24Property*)m_pProperties[1])->GetValue();
+
+    return ((MP4Integer24Property*) m_pProperties[1])->GetValue();
 }
 
 void MP4Atom::SetFlags(uint32_t flags)
 {
-    if (!strequal("flags", m_pProperties[1]->GetName())) {
+    const char* propName = m_pProperties[1]->GetName();
+    if (!propName || !strequal("flags", propName))
         return;
-    }
-    ((MP4Integer24Property*)m_pProperties[1])->SetValue(flags);
+
+    ((MP4Integer24Property*) m_pProperties[1])->SetValue(flags);
 }
 
 void MP4Atom::Dump(uint8_t indent, bool dumpImplicits)

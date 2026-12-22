@@ -315,7 +315,7 @@ void MP4RtpHintTrack::GetPayload(
             *ppPayloadName = NULL;
         if (ppEncodingParams)
             *ppEncodingParams = NULL;
-        if (m_pRtpMapProperty) {
+        if (m_pRtpMapProperty && m_pRtpMapProperty->GetValue() != NULL) {
             pRtpMap = m_pRtpMapProperty->GetValue();
             pSlash = strchr(pRtpMap, '/');
 
@@ -1249,7 +1249,7 @@ void MP4RtpSampleData::WriteEmbeddedData(MP4File& file, uint64_t startPos)
         ASSERT(m_pRefTrack);
         m_pRefTrack->ReadSample(m_refSampleId, &pSample, &sampleSize);
 
-        ASSERT(m_refSampleOffset + length <= sampleSize);
+        ASSERT((uint64_t)m_refSampleOffset + length <= sampleSize);
 
         file.WriteBytes(&pSample[m_refSampleOffset], length);
 
