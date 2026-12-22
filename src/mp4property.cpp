@@ -37,7 +37,7 @@ MP4Property::MP4Property(MP4Atom& parentAtom, const char* name)
 bool MP4Property::FindProperty(const char* name,
                                MP4Property** ppProperty, uint32_t* pIndex)
 {
-    if (name == NULL) {
+    if (m_name == NULL || name == NULL) {
         return false;
     }
 
@@ -154,11 +154,11 @@ template<> void MP4Integer8Property::Dump(uint8_t indent,
     if (index != 0)
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s[%u] = %u (0x%02x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", index, m_values[index], m_values[index]);
     else
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %u (0x%02x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", m_values[index], m_values[index]);
 }
 
 template<> void MP4Integer16Property::Dump(uint8_t indent,
@@ -170,11 +170,11 @@ template<> void MP4Integer16Property::Dump(uint8_t indent,
     if (index != 0)
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s[%u] = %u (0x%04x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", index, m_values[index], m_values[index]);
     else
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %u (0x%04x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", m_values[index], m_values[index]);
 }
 
 template<> void MP4Integer24Property::Dump(uint8_t indent,
@@ -186,11 +186,11 @@ template<> void MP4Integer24Property::Dump(uint8_t indent,
     if (index != 0)
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s[%u] = %u (0x%06x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", index, m_values[index], m_values[index]);
     else
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %u (0x%06x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", m_values[index], m_values[index]);
 }
 
 template<> void MP4Integer32Property::Dump(uint8_t indent,
@@ -202,11 +202,11 @@ template<> void MP4Integer32Property::Dump(uint8_t indent,
     if (index != 0)
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s[%u] = %u (0x%08x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", index, m_values[index], m_values[index]);
     else
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %u (0x%08x)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", m_values[index], m_values[index]);
 }
 
 template<> void MP4Integer64Property::Dump(uint8_t indent,
@@ -218,11 +218,11 @@ template<> void MP4Integer64Property::Dump(uint8_t indent,
     if (index != 0)
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s[%u] = %" PRIu64 " (0x%016" PRIx64 ")",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", index, m_values[index], m_values[index]);
     else
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %" PRIu64 " (0x%016" PRIx64 ")",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index], m_values[index]);
+                 m_name ? m_name : "[unknown]", m_values[index], m_values[index]);
 }
 
 // MP4BitfieldProperty
@@ -257,12 +257,12 @@ void MP4BitfieldProperty::Dump(uint8_t indent,
         log.dump(indent, MP4_LOG_VERBOSE1,
                  "\"%s\": %s[%u] = %" PRIu64 " (0x%0*" PRIx64 ") <%u bits>",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index], (int)hexWidth, m_values[index], m_numBits);
+                 m_name ? m_name : "[unknown]", index, m_values[index], (int)hexWidth, m_values[index], m_numBits);
     else
         log.dump(indent, MP4_LOG_VERBOSE1,
                  "\"%s\": %s = %" PRIu64 " (0x%0*" PRIx64 ") <%u bits>",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index], (int)hexWidth, m_values[index], m_numBits);
+                 m_name ? m_name : "[unknown]", m_values[index], (int)hexWidth, m_values[index], m_numBits);
 }
 
 // MP4Float32Property
@@ -304,11 +304,11 @@ void MP4Float32Property::Dump(uint8_t indent,
     if (index != 0)
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s[%u] = %f",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, index, m_values[index]);
+                 m_name ? m_name : "[unknown]", index, m_values[index]);
     else
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %f",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, m_values[index]);
+                 m_name ? m_name : "[unknown]", m_values[index]);
 }
 
 // MP4StringProperty
@@ -358,7 +358,7 @@ void MP4StringProperty::SetValue(const char* value, uint32_t index)
 {
     if (m_readOnly) {
         ostringstream msg;
-        msg << "property " << m_name << "is read-only";
+        msg << "property " << (m_name ? m_name : "[unknown]") << "is read-only";
         throw new PLATFORM_EXCEPTION(msg.str().c_str(), EACCES);
     }
 
@@ -456,11 +456,11 @@ void MP4StringProperty::Dump( uint8_t indent, bool dumpImplicits, uint32_t index
         if( m_useUnicode )
             log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s%s = %ls",
                      m_parentAtom.GetFile().GetFilename().c_str(),
-                     m_name, indexd, (wchar_t*)m_values[index] );
+                     m_name ? m_name : "[unknown]", indexd, (wchar_t*)m_values[index] );
         else
             log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s%s = %s",
                      m_parentAtom.GetFile().GetFilename().c_str(),
-                     m_name, indexd, m_values[index] );
+                     m_name ? m_name : "[unknown]", indexd, m_values[index] );
     }
     else if( log.verbosity >= MP4_LOG_VERBOSE2 )
     {
@@ -468,7 +468,7 @@ void MP4StringProperty::Dump( uint8_t indent, bool dumpImplicits, uint32_t index
 
         log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s (size=%u)",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, max );
+                 m_name ? m_name : "[unknown]", max );
 
         for( uint32_t i = 0; i < max; i++ ) {
             char*& value = m_values[i];
@@ -476,11 +476,11 @@ void MP4StringProperty::Dump( uint8_t indent, bool dumpImplicits, uint32_t index
             if( m_useUnicode )
                 log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s[%u] = %ls",
                          m_parentAtom.GetFile().GetFilename().c_str(),
-                         m_name, i, (wchar_t*)value );
+                         m_name ? m_name : "[unknown]", i, (wchar_t*)value );
             else
                 log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s[%u] = %s",
                          m_parentAtom.GetFile().GetFilename().c_str(),
-                         m_name, i, value );
+                         m_name ? m_name : "[unknown]", i, value );
         }
     }
     else {
@@ -532,13 +532,13 @@ void MP4BytesProperty::SetValue(const uint8_t* pValue, uint32_t valueSize,
 {
     if (m_readOnly) {
         ostringstream msg;
-        msg << "property " << m_name << "is read-only";
+        msg << "property " << (m_name ? m_name : "[unknown]") << "is read-only";
         throw new PLATFORM_EXCEPTION(msg.str().c_str(), EACCES);
     }
     if (m_fixedValueSize) {
         if (valueSize > m_fixedValueSize) {
             ostringstream msg;
-            msg << GetParentAtom().GetType() << "." << GetName() << " value size " << valueSize << " exceeds fixed value size " << m_fixedValueSize;
+            msg << GetParentAtom().GetType() << "." << (m_name ? m_name : "[unknown]") << " value size " << valueSize << " exceeds fixed value size " << m_fixedValueSize;
             throw new EXCEPTION(msg.str().c_str());
         }
         if (m_values[index] == NULL) {
@@ -611,7 +611,7 @@ void MP4BytesProperty::Dump(uint8_t indent,
     if( size == 0 ) {
         log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s = <%u bytes>",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, size );
+                 m_name ? m_name : "[unknown]", size );
         return;
     }
 
@@ -631,7 +631,7 @@ void MP4BytesProperty::Dump(uint8_t indent,
 
         log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s = <%u bytes>%s",
                  m_parentAtom.GetFile().GetFilename().c_str(),
-                 m_name, size, oss.str().c_str() );
+                 m_name ? m_name : "[unknown]", size, oss.str().c_str() );
         return;
     }
 
@@ -662,10 +662,10 @@ void MP4BytesProperty::Dump(uint8_t indent,
 
     log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s = <%u bytes>",
              m_parentAtom.GetFile().GetFilename().c_str(),
-             m_name, size );
+             m_name ? m_name : "[unknown]", size );
     log.hexDump(indent, MP4_LOG_VERBOSE2, value, adjsize, "\"%s\": %s",
                 m_parentAtom.GetFile().GetFilename().c_str(),
-                m_name);
+                m_name ? m_name : "[unknown]");
 
     if( supressed ) {
         log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": <remaining bytes supressed>",
@@ -802,10 +802,11 @@ void MP4TableProperty::Write(MP4File& file, uint32_t index)
     uint32_t numEntries = GetCount();
 
     if (m_pProperties[0]->GetCount() != numEntries) {
+        const char* propName = m_pProperties[0]->GetName();
         log.errorf("%s: \"%s\": %s %s \"%s\"table entries %u doesn't match count %u",
                    __FUNCTION__, m_parentAtom.GetFile().GetFilename().c_str(),
                    GetParentAtom().GetType(),
-                   GetName(), m_pProperties[0]->GetName(),
+                   m_name ? m_name : "[unknown]", propName ? propName : "[unknown]",
                    m_pProperties[0]->GetCount(), numEntries);
 
         ASSERT(m_pProperties[0]->GetCount() == numEntries);
@@ -1071,7 +1072,7 @@ MP4LanguageCodeProperty::Dump( uint8_t indent, bool dumpImplicits, uint32_t inde
 
     log.dump(indent, MP4_LOG_VERBOSE2, "\"%s\": %s = %s (0x%04x)",
              m_parentAtom.GetFile().GetFilename().c_str(),
-             m_name, bmff::enumLanguageCode.toString( _value, true ).c_str(), data );
+             m_name ? m_name : "[unknown]", bmff::enumLanguageCode.toString( _value, true ).c_str(), data );
 }
 
 uint32_t
@@ -1145,7 +1146,7 @@ void
 MP4BasicTypeProperty::Dump( uint8_t indent, bool dumpImplicits, uint32_t index )
 {
     log.dump(indent, MP4_LOG_VERBOSE1, "\"%s\": %s = %s (0x%02x)",
-             m_parentAtom.GetFile().GetFilename().c_str(), m_name,
+             m_parentAtom.GetFile().GetFilename().c_str(), m_name ? m_name : "[unknown]",
              itmf::enumBasicType.toString( _value, true ).c_str(), _value );
 }
 
