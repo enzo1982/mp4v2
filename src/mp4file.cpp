@@ -2626,11 +2626,19 @@ MP4ChapterType MP4File::GetChapters(MP4Chapter_t ** chapterList, uint32_t * chap
                     // get the starttime and duration
                     pChapterTrack->GetSampleTimes(sampleId, &startTime, &duration);
 
+                    // leave title empty if the sample is malformed
+                    chapters[i].title[0] = 0;
+
                     // we know that sample+2 contains the title (sample[0] and sample[1] is the length)
-                    const char * title = (const char *)&(sample[2]);
-                    int titleLen = min((uint32_t)((sample[0] << 8) | sample[1]), (uint32_t)MP4V2_CHAPTER_TITLE_MAX);
-                    strncpy(chapters[i].title, title, titleLen);
-                    chapters[i].title[titleLen] = 0;
+                    if (sampleSize >= 2)
+                    {
+                        uint32_t titleLen = min((uint32_t)((sample[0] << 8) | sample[1]), (uint32_t)MP4V2_CHAPTER_TITLE_MAX);
+                        if (sampleSize >= 2 + titleLen)
+                        {
+                            strncpy(chapters[i].title, (const char*)(sample + 2), titleLen);
+                            chapters[i].title[titleLen] = 0;
+                        }
+                    }
 
                     // write the duration (in milliseconds)
                     chapters[i].duration = MP4ConvertTime(duration, timescale, MP4_MILLISECONDS_TIME_SCALE);
