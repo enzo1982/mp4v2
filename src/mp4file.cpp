@@ -4426,8 +4426,8 @@ void MP4File::EncAndCopySample(
         if( hasDependencyFlags ) {
             dstFile->WriteSampleDependency(
                 dstTrackId,
-                pBytes,
-                numBytes,
+                encSampleData,
+                encSampleLength,
                 sampleDuration,
                 renderingOffset,
                 isSyncSample,
