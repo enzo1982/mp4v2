@@ -1115,7 +1115,8 @@ ChapterUtility::parseChapterFile( const string& filename, vector<MP4Chapter_t>& 
             // now we have title and start time
             MP4Chapter_t chap;
 
-            strncpy( chap.title, titleStart, min( titleLen, (uint32_t)MP4V2_CHAPTER_TITLE_MAX ) );
+            titleLen = min( titleLen, (uint32_t)MP4V2_CHAPTER_TITLE_MAX );
+            strncpy( chap.title, titleStart, titleLen );
             chap.title[titleLen] = 0;
 
             Timecode tc( 0, CHAPTERTIMESCALE );
