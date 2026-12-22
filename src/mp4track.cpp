@@ -443,15 +443,18 @@ void MP4Track::WriteSample(
     }
 
     // append sample bytes to chunk buffer
-    if( m_sizeOfDataInChunkBuffer + numBytes > m_chunkBufferSize ) {
-        m_pChunkBuffer = (uint8_t*)MP4Realloc(m_pChunkBuffer, m_chunkBufferSize + numBytes);
-        if (m_pChunkBuffer == NULL) 
-            return;	
-        
-        m_chunkBufferSize += numBytes;
+    if (numBytes > m_chunkBufferSize - m_sizeOfDataInChunkBuffer) {
+        if (numBytes > 0xFFFFFFFF - m_sizeOfDataInChunkBuffer)
+            throw new EXCEPTION("chunk size exceeds 4GB");
+
+        uint32_t newSize = m_sizeOfDataInChunkBuffer + numBytes;
+
+        m_pChunkBuffer = (uint8_t*)MP4Realloc(m_pChunkBuffer, newSize);
+        m_chunkBufferSize = newSize;
     }
 
-    memcpy(&m_pChunkBuffer[m_sizeOfDataInChunkBuffer], pBytes, numBytes);
+    if (numBytes > 0)
+        memcpy(&m_pChunkBuffer[m_sizeOfDataInChunkBuffer], pBytes, numBytes);
     m_sizeOfDataInChunkBuffer += numBytes;
     m_chunkSamples++;
     m_chunkDuration += duration;
