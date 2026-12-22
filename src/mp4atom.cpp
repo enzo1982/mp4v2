@@ -162,6 +162,13 @@ MP4Atom* MP4Atom::ReadAtom(MP4File& file, MP4Atom* pParentAtom)
     log.verbose1f("\"%s\": type = \"%s\" data-size = %" PRIu64 " (0x%" PRIx64 ") hdr %u",
                   file.GetFilename().c_str(), type, dataSize, dataSize, hdrSize);
 
+    // Prevent integer underflow due to atom header extending outside parent atom
+    if (pos + hdrSize > pParentAtom->GetEnd()) {
+        ostringstream oss;
+        oss << "Invalid atom header in '" << type << "' atom, extends outside parent atom '" << pParentAtom->GetType() << "'";
+        throw new EXCEPTION(oss.str().c_str());
+    }
+
     // |dataSize + hdrSize| is what |dataSize| was when it was read.
     // Rather than adding |pos| to it (which can overflow), compare it against how much is left in the file,
     // otherwise the |SetEnd()| call below can jump backwards and result in an infinite loop of parsing the same atom.
