@@ -1999,6 +1999,8 @@ void MP4File::AddH264SequenceParameterSet (MP4TrackId trackId,
 
     // get 4cc media format - can be avc1 or encv for ismacrypted track
     format = GetTrackMediaDataName(trackId);
+    if (format == NULL)
+        return;
 
     if (!strcasecmp(format, "avc1"))
         avcCAtom = FindAtom(MakeTrackName(trackId, "mdia.minf.stbl.stsd.avc1.avcC"));
@@ -2360,6 +2362,8 @@ MP4TrackId MP4File::AddPixelAspectRatio(MP4TrackId trackId, uint32_t hSpacing, u
     // validate reference track id
     (void)FindTrackIndex(trackId);
     const char *format = GetTrackMediaDataName (trackId);
+    if (format == NULL)
+        return trackId;
 
     if (!strcasecmp(format, "avc1"))
     {
@@ -2385,6 +2389,8 @@ MP4TrackId MP4File::AddColr(MP4TrackId trackId,
     // validate reference track id
     (void)FindTrackIndex(trackId);
     const char *format = GetTrackMediaDataName (trackId);
+    if (format == NULL)
+        return trackId;
 
     if (!strcasecmp(format, "avc1"))
     {
@@ -3709,6 +3715,8 @@ void MP4File::GetTrackH264SeqPictHeaders (MP4TrackId trackId,
 
     // get 4cc media format - can be avc1 or encv for ismacrypted track
     format = GetTrackMediaDataName (trackId);
+    if (format == NULL)
+        return;
 
     if (!strcasecmp(format, "avc1"))
         avcCAtom = FindAtom(MakeTrackName(trackId, "mdia.minf.stbl.stsd.avc1.avcC"));

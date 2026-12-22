@@ -1921,6 +1921,8 @@ MP4FileHandle MP4ModifyCallbacks(const MP4IOCallbacks* callbacks,
 
             // test source file format for avc1
             oFormat = MP4GetTrackMediaDataName(srcFile, srcTrackId);
+            if (oFormat == NULL) return dstTrackId;
+
             if (!strcasecmp(oFormat, "avc1"))
             {
                 dstTrackId = MP4AddEncH264VideoTrack(dstFile,
