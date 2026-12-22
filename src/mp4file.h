@@ -377,6 +377,26 @@ public:
     void AddH264PictureParameterSet(MP4TrackId trackId,
                                     const uint8_t *pPicture,
                                     uint16_t pictureLen);
+
+    // HEVC/H265 track creation
+    MP4TrackId AddHEVCVideoTrack(
+        uint32_t timeScale,
+        MP4Duration sampleDuration,
+        uint16_t width,
+        uint16_t height,
+        uint8_t general_profile_idc,
+        uint8_t general_level_idc,
+        uint8_t sampleLenFieldSizeMinusOne);
+
+    MP4TrackId AddHEV1VideoTrack(
+        uint32_t timeScale,
+        MP4Duration sampleDuration,
+        uint16_t width,
+        uint16_t height,
+        uint8_t general_profile_idc,
+        uint8_t general_level_idc,
+        uint8_t sampleLenFieldSizeMinusOne);
+
     MP4TrackId AddHintTrack(MP4TrackId refTrackId);
 
     MP4TrackId AddTextTrack(MP4TrackId refTrackId);

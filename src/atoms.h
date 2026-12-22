@@ -178,6 +178,40 @@ private:
     MP4AvcCAtom &operator= ( const MP4AvcCAtom &src );
 };
 
+// H265/HEVC atoms
+
+class MP4Hvc1Atom : public MP4Atom {
+public:
+    MP4Hvc1Atom(MP4File &file);
+    void Generate();
+private:
+    MP4Hvc1Atom();
+    MP4Hvc1Atom( const MP4Hvc1Atom &src );
+    MP4Hvc1Atom &operator= ( const MP4Hvc1Atom &src );
+};
+
+class MP4Hev1Atom : public MP4Atom {
+public:
+    MP4Hev1Atom(MP4File &file);
+    void Generate();
+private:
+    MP4Hev1Atom();
+    MP4Hev1Atom( const MP4Hev1Atom &src );
+    MP4Hev1Atom &operator= ( const MP4Hev1Atom &src );
+};
+
+class MP4HvcCAtom : public MP4Atom {
+public:
+    MP4HvcCAtom(MP4File &file);
+    void Generate();
+    void Read();
+    void Clone(MP4HvcCAtom *dstAtom);
+private:
+    MP4HvcCAtom();
+    MP4HvcCAtom( const MP4HvcCAtom &src );
+    MP4HvcCAtom &operator= ( const MP4HvcCAtom &src );
+};
+
 
 class MP4D263Atom : public MP4Atom {
 public:

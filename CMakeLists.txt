@@ -217,6 +217,9 @@ set(MP4V2_SOURCE_FILES
         src/atom_amr.cpp
         src/atom_avc1.cpp
         src/atom_avcC.cpp
+        src/atom_hvc1.cpp
+        src/atom_hev1.cpp
+        src/atom_hvcC.cpp
         src/atom_chpl.cpp
         src/atom_colr.cpp
         src/atom_d263.cpp
