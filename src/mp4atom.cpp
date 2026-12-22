@@ -109,8 +109,15 @@ void MP4Atom::Generate()
     }
 }
 
+// maximum nesting depth accepted when reading atoms; far beyond what valid files use
+static const uint8_t MAX_ATOM_DEPTH = 64;
+
 MP4Atom* MP4Atom::ReadAtom(MP4File& file, MP4Atom* pParentAtom)
 {
+    // Prevent stack overflow due to excessively nested atoms
+    if (pParentAtom->GetDepth() >= MAX_ATOM_DEPTH)
+        throw new EXCEPTION("atoms are nested too deeply");
+
     uint8_t hdrSize = 8;
     uint8_t extendedType[16];
 
