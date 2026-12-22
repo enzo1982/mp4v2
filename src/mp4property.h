@@ -58,7 +58,7 @@ public:
     }
 
     const char *GetName() {
-        return m_name;
+        return m_name ? m_name : "<unset>";
     }
 
     virtual MP4PropertyType GetType() = 0;
