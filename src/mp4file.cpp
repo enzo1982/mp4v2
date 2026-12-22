@@ -2014,8 +2014,9 @@ void MP4File::AddH264SequenceParameterSet (MP4TrackId trackId,
     MP4BitfieldProperty *pCount;
     MP4Integer16Property *pLength;
     MP4BytesProperty *pUnit;
-    if ((avcCAtom->FindProperty("avcC.numOfSequenceParameterSets",
-                                (MP4Property **)&pCount) == false) ||
+    if (avcCAtom == NULL ||
+            (avcCAtom->FindProperty("avcC.numOfSequenceParameterSets",
+                                    (MP4Property **)&pCount) == false) ||
             (avcCAtom->FindProperty("avcC.sequenceEntries.sequenceParameterSetLength",
                                     (MP4Property **)&pLength) == false) ||
             (avcCAtom->FindProperty("avcC.sequenceEntries.sequenceParameterSetNALUnit",
@@ -2057,8 +2058,9 @@ void MP4File::AddH264PictureParameterSet (MP4TrackId trackId,
     MP4Integer8Property *pCount;
     MP4Integer16Property *pLength;
     MP4BytesProperty *pUnit;
-    if ((avcCAtom->FindProperty("avcC.numOfPictureParameterSets",
-                                (MP4Property **)&pCount) == false) ||
+    if (avcCAtom == NULL ||
+            (avcCAtom->FindProperty("avcC.numOfPictureParameterSets",
+                                    (MP4Property **)&pCount) == false) ||
             (avcCAtom->FindProperty("avcC.pictureEntries.pictureParameterSetLength",
                                     (MP4Property **)&pLength) == false) ||
             (avcCAtom->FindProperty("avcC.pictureEntries.pictureParameterSetNALUnit",
@@ -3730,8 +3732,9 @@ void MP4File::GetTrackH264SeqPictHeaders (MP4TrackId trackId,
     MP4IntegerProperty *pSeqLen, *pPictCount, *pPictLen;
     MP4BytesProperty *pSeqVal, *pPictVal;
 
-    if ((avcCAtom->FindProperty("avcC.numOfSequenceParameterSets",
-                                (MP4Property **)&pSeqCount) == false) ||
+    if (avcCAtom == NULL ||
+            (avcCAtom->FindProperty("avcC.numOfSequenceParameterSets",
+                                    (MP4Property **)&pSeqCount) == false) ||
             (avcCAtom->FindProperty("avcC.sequenceEntries.sequenceParameterSetLength",
                                     (MP4Property **)&pSeqLen) == false) ||
             (avcCAtom->FindProperty("avcC.sequenceEntries.sequenceParameterSetNALUnit",
