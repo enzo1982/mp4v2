@@ -390,7 +390,7 @@ void MP4Track::ReadSampleFragment(
         m_cachedReadSampleId = sampleId;
     }
 
-    if (sampleOffset + sampleLength > m_cachedReadSampleSize) {
+    if ((uint64_t)sampleOffset + sampleLength > m_cachedReadSampleSize) {
         throw new EXCEPTION("offset and/or length are too large");
     }
 
