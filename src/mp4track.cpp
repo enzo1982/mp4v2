@@ -1744,8 +1744,9 @@ void MP4Track::DeleteEdit(MP4EditId editId)
         m_pElstRateProperty = NULL;
         m_pElstReservedProperty = NULL;
 
-        m_trakAtom.DeleteChildAtom(
-            m_trakAtom.FindAtom("trak.edts"));
+        MP4Atom* pChildAtom = m_trakAtom.FindAtom("trak.edts");
+        m_trakAtom.DeleteChildAtom(pChildAtom);
+        delete pChildAtom;
     }
 }
 

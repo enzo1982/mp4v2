@@ -197,6 +197,7 @@ bool MP4File::Modify( const char*           fileName,
             // get rid of any trailing free or skips
             if (strequal(type, "free") || strequal(type, "skip")) {
                 m_pRootAtom->DeleteChildAtom(pAtom);
+                delete pAtom;
                 continue;
             }
 
@@ -567,9 +568,10 @@ void MP4File::FinishWrite(uint32_t options)
 
     // remove empty moov.udta.name
     if( MP4Atom* name = FindAtom( "moov.udta.name" ) ) {
-        unsigned char *val = NULL;
+        uint8_t *val = NULL;
         uint32_t valSize = 0;
-        GetBytesProperty("moov.udta.name.value", (uint8_t**)&val, &valSize);
+        GetBytesProperty("moov.udta.name.value", &val, &valSize);
+        MP4Free(val);
         if( valSize == 0 ) {
             name->GetParentAtom()->DeleteChildAtom( name );
             delete name;
@@ -749,6 +751,7 @@ MP4Atom* MP4File::AddChildAtom(
     MP4Atom* pParentAtom,
     const char* childName)
 {
+    ASSERT(pParentAtom);
     return InsertChildAtom(pParentAtom, childName,
                            pParentAtom->GetNumberOfChildAtoms());
 }
@@ -2576,6 +2579,7 @@ MP4ChapterType MP4File::DeleteChapters(MP4ChapterType chapterType, MP4TrackId ch
         {
             MP4Atom * pParent = pChpl->GetParentAtom();
             pParent->DeleteChildAtom(pChpl);
+            delete pChpl;
             deletedType = MP4ChapterTypeNero;
         }
     }
@@ -2601,9 +2605,11 @@ MP4ChapterType MP4File::DeleteChapters(MP4ChapterType chapterType, MP4TrackId ch
                 if( pTref )
                 {
                     pTref->DeleteChildAtom( pChap );
+                    delete pChap;
 
                     MP4Atom* pParent = pTref->GetParentAtom();
                     pParent->DeleteChildAtom( pTref );
+                    delete pTref;
                 }
             }
 
@@ -2645,7 +2651,7 @@ MP4ChapterType MP4File::GetChapters(MP4Chapter_t ** chapterList, uint32_t * chap
             if (0 < counter)
             {
                 uint32_t timescale = pChapterTrack->GetTimeScale();
-                MP4Chapter_t * chapters = (MP4Chapter_t*)MP4Malloc(sizeof(MP4Chapter_t) * counter);
+                UniqueArray<MP4Chapter_t> chapters(counter);
 
                 // process all chapter sample
                 for (uint32_t i = 0; i < counter; ++i)
@@ -2671,7 +2677,7 @@ MP4ChapterType MP4File::GetChapters(MP4Chapter_t ** chapterList, uint32_t * chap
                     sample = 0;
                 }
 
-                *chapterList = chapters;
+                *chapterList = chapters.release();
                 *chapterCount = counter;
 
                 // we got chapters so we are done
@@ -2730,7 +2736,7 @@ MP4ChapterType MP4File::GetChapters(MP4Chapter_t ** chapterList, uint32_t * chap
             return MP4ChapterTypeNone;
         }
 
-        MP4Chapter_t * chapters = (MP4Chapter_t*)MP4Malloc(sizeof(MP4Chapter_t) * counter);
+        UniqueArray<MP4Chapter_t> chapters(counter);
 
         // get the name of the first chapter
         name = pName->GetValue();
@@ -2767,7 +2773,7 @@ MP4ChapterType MP4File::GetChapters(MP4Chapter_t ** chapterList, uint32_t * chap
             chapters[i].duration = duration;
         }
 
-        *chapterList = chapters;
+        *chapterList = chapters.release();
         *chapterCount = counter;
 
         return MP4ChapterTypeNero;
@@ -3309,7 +3315,7 @@ bool MP4File::SetTrackLanguage( MP4TrackId trackId, const char* code )
     
 bool MP4File::GetTrackName( MP4TrackId trackId, char** name )
 {
-    unsigned char *val = NULL;
+    uint8_t *val = NULL;
     uint32_t valSize = 0;
     MP4Atom *pMetaAtom;
 
@@ -3317,7 +3323,7 @@ bool MP4File::GetTrackName( MP4TrackId trackId, char** name )
 
     if (pMetaAtom)
     {
-        GetBytesProperty(MakeTrackName(trackId,"udta.name.value"), (uint8_t**)&val, &valSize);
+        GetBytesProperty(MakeTrackName(trackId,"udta.name.value"), &val, &valSize);
     }
     if (valSize > 0)
     {
