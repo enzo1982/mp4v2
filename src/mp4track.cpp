@@ -419,13 +419,13 @@ void MP4Track::WriteSample(
         if (m_trakAtom.FindAtom("trak.mdia.minf.stbl.stsd.samr") ||
                 m_trakAtom.FindAtom("trak.mdia.minf.stbl.stsd.sawb")) {
             m_isAmr = AMR_TRUE;
-            m_curMode = (pBytes[0] >> 3) & 0x000F;
+            m_curMode = numBytes > 0 ? (pBytes[0] >> 3) & 0x000F : 0;
         } else {
             m_isAmr = AMR_FALSE;
         }
     }
 
-    if (m_isAmr == AMR_TRUE) {
+    if (m_isAmr == AMR_TRUE && numBytes > 0) {
         curMode = (pBytes[0] >> 3) &0x000F; // The mode is in the first byte
     }
 
