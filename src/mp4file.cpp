@@ -4339,24 +4339,30 @@ void MP4File::CopySample(
     if( dstSampleDuration != MP4_INVALID_DURATION )
         sampleDuration = dstSampleDuration;
 
-    if( hasDependencyFlags ) {
-        dstFile->WriteSampleDependency(
-            dstTrackId,
-            pBytes,
-            numBytes,
-            sampleDuration,
-            renderingOffset,
-            isSyncSample,
-            dependencyFlags );
+    try {
+        if( hasDependencyFlags ) {
+            dstFile->WriteSampleDependency(
+                dstTrackId,
+                pBytes,
+                numBytes,
+                sampleDuration,
+                renderingOffset,
+                isSyncSample,
+                dependencyFlags );
+        }
+        else {
+            dstFile->WriteSample(
+                dstTrackId,
+                pBytes,
+                numBytes,
+                sampleDuration,
+                renderingOffset,
+                isSyncSample );
+        }
     }
-    else {
-        dstFile->WriteSample(
-            dstTrackId,
-            pBytes,
-            numBytes,
-            sampleDuration,
-            renderingOffset,
-            isSyncSample );
+    catch( Exception* ) {
+        MP4Free( pBytes );
+        throw;
     }
 
     free( pBytes );
@@ -4416,24 +4422,31 @@ void MP4File::EncAndCopySample(
         log.errorf("%s(%s,%s) Can't encrypt the sample and add its header %u", 
                    __FUNCTION__, srcFile->GetFilename().c_str(), dstFile->GetFilename().c_str(), srcSampleId );
 
-    if( hasDependencyFlags ) {
-        dstFile->WriteSampleDependency(
-            dstTrackId,
-            pBytes,
-            numBytes,
-            sampleDuration,
-            renderingOffset,
-            isSyncSample,
-            dependencyFlags );
+    try {
+        if( hasDependencyFlags ) {
+            dstFile->WriteSampleDependency(
+                dstTrackId,
+                pBytes,
+                numBytes,
+                sampleDuration,
+                renderingOffset,
+                isSyncSample,
+                dependencyFlags );
+        }
+        else {
+            dstFile->WriteSample(
+                dstTrackId,
+                encSampleData,
+                encSampleLength,
+                sampleDuration,
+                renderingOffset,
+                isSyncSample );
+        }
     }
-    else {
-        dstFile->WriteSample(
-            dstTrackId,
-            encSampleData,
-            encSampleLength,
-            sampleDuration,
-            renderingOffset,
-            isSyncSample );
+    catch( Exception* ) {
+        MP4Free( pBytes );
+        MP4Free( encSampleData );
+        throw;
     }
 
     free( pBytes );
