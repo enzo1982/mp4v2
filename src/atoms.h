@@ -171,6 +171,7 @@ class MP4AvcCAtom : public MP4Atom {
 public:
     MP4AvcCAtom(MP4File &file);
     void Generate();
+    void Read();
     void Clone(MP4AvcCAtom *dstAtom);
 private:
     MP4AvcCAtom();
