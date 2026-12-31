@@ -86,6 +86,18 @@ MP4AvcCAtom::MP4AvcCAtom(MP4File &file)
     AddProperty(pTable); /* 10 */
     pTable->AddProperty(new MP4Integer16Property(pTable->GetParentAtom(),"pictureParameterSetLength"));
     pTable->AddProperty(new MP4BytesProperty(pTable->GetParentAtom(),"pictureParameterSetNALUnit"));
+
+    AddProperty( new MP4BytesProperty(*this,"extension")); /* 11 */
+}
+
+void MP4AvcCAtom::Read()
+{
+    // High profiles may add their chroma format and bit depths after the
+    // picture parameter sets, and only the size of the atom tells if they did
+    ReadProperties(0, 11);
+    ((MP4BytesProperty*)m_pProperties[11])->SetValueSize(m_end - m_File.GetPosition());
+    ReadProperties(11);
+    Skip();
 }
 
 void MP4AvcCAtom::Generate()
